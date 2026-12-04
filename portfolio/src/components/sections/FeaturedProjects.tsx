@@ -8,84 +8,49 @@ import { BlurredStagger } from "@/components/ui/blurred-stagger-text";
 import { projects } from "@/lib/data";
 import type { Project } from "@/lib/types";
 
-function ProjectCard({ project, index }: { project: Project; index: number }) {
-  const isReversed = index % 2 === 1;
+function ProjectRow({ project, index }: { project: Project; index: number }) {
+  const projectNumber = String(index + 1).padStart(2, "0");
 
   return (
-    <div className="grid lg:grid-cols-2 gap-6 sm:gap-8 lg:gap-12 items-center">
-      {/* Visual preview */}
-      <div className={isReversed ? "lg:order-2" : "lg:order-1"}>
-        <div className="relative aspect-[16/10] sm:aspect-[16/9] lg:aspect-[16/10] rounded-xl overflow-hidden bg-surface border border-border group shadow-sm">
-          {/* Visual composition */}
-          <div className="absolute inset-0 flex items-center justify-center p-4">
-            <div className="text-center">
-              {/* Grid pattern background */}
-              <svg
-                className="absolute inset-0 w-full h-full opacity-[0.06]"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <defs>
-                  <pattern
-                    id={`grid-${project.id}`}
-                    width="32"
-                    height="32"
-                    patternUnits="userSpaceOnUse"
-                  >
-                    <path
-                      d="M 32 0 L 0 0 0 32"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="0.5"
-                      className="text-highlight"
-                    />
-                  </pattern>
-                </defs>
-                <rect width="100%" height="100%" fill={`url(#grid-${project.id})`} />
-              </svg>
+    <article className="group relative py-8 sm:py-10 lg:py-12 px-3 sm:px-6 -mx-3 sm:-mx-6 rounded-xl border border-transparent hover:border-border/80 hover:bg-surface/15 transition-all duration-300">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-start">
+        {/* Left column: Number anchor, category, status & large editorial title */}
+        <div className="lg:col-span-5 space-y-3 sm:space-y-4">
+          <div className="flex flex-wrap items-center gap-3">
+            {/* Circular index anchor echoing the portfolio's technical timeline markers */}
+            <span className="inline-flex items-center justify-center w-7 h-7 rounded-full border border-border/80 bg-bg/80 font-mono text-[11px] font-medium text-text-muted group-hover:border-accent/60 group-hover:text-accent transition-colors duration-300 tabular-nums">
+              {projectNumber}
+            </span>
 
-              {/* Project initial / icon */}
-              <div className="relative z-10">
-                <span className="font-heading text-4xl sm:text-5xl md:text-6xl font-bold text-accent/25 group-hover:text-accent/35 transition-colors duration-500">
-                  {project.title
-                    .split(" ")
-                    .map((w) => w[0])
-                    .join("")}
-                </span>
-                <p className="mt-2 sm:mt-3 text-[11px] sm:text-xs font-mono text-text-muted">
-                  Interactive Preview Coming Soon
-                </p>
-              </div>
-            </div>
-          </div>
-
-          {/* Hover overlay */}
-          <div className="absolute inset-0 bg-accent/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-        </div>
-      </div>
-
-      {/* Content */}
-      <div className={isReversed ? "lg:order-1" : "lg:order-2"}>
-        <div className="space-y-4 sm:space-y-5">
-          <div>
             <span className="label-mono text-accent text-xs">
               {project.category}
             </span>
+
+            {project.demoUrl && (
+              <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-mono text-highlight bg-accent/15 border border-accent/30">
+                <span className="w-1.5 h-1.5 rounded-full bg-highlight animate-pulse" />
+                Live
+              </span>
+            )}
           </div>
 
-          <h3 className="heading-2 text-highlight text-xl sm:text-2xl md:text-3xl">
+          <h3 className="font-heading font-semibold text-2xl sm:text-3xl lg:text-[2.125rem] leading-[1.15] tracking-tight text-text-primary group-hover:text-highlight transition-colors duration-300">
             <BlurredStagger text={project.title} delay={0.02} />
           </h3>
+        </div>
 
-          <p className="body-lg text-sm sm:text-base md:text-lg">
+        {/* Right column: Description, tech stack & touch-friendly action links */}
+        <div className="lg:col-span-7 space-y-5 sm:space-y-6">
+          <p className="body-lg text-sm sm:text-base md:text-[17px] text-text-secondary leading-relaxed max-w-2xl">
             {project.description}
           </p>
 
           {/* Technologies */}
-          <div className="flex flex-wrap gap-1.5 sm:gap-2">
+          <div className="flex flex-wrap gap-2">
             {project.technologies.map((tech) => (
               <span
                 key={tech}
-                className="px-2.5 py-1 text-xs font-mono text-text-muted border border-border rounded-md bg-surface/10"
+                className="px-2.5 py-1 text-xs font-mono text-text-muted border border-border/80 rounded-md bg-surface/10 group-hover:border-border-strong transition-colors duration-300"
               >
                 {tech}
               </span>
@@ -93,18 +58,18 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           </div>
 
           {/* Action Links */}
-          <div className="flex flex-wrap items-center gap-4 sm:gap-6 pt-2">
+          <div className="flex flex-wrap items-center gap-3 pt-1">
             <a
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-xs sm:text-sm text-text-secondary hover:text-accent active:text-highlight transition-colors py-1 group/link"
+              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-border/80 hover:border-accent/60 bg-surface/10 hover:bg-surface/30 active:bg-surface/40 text-xs sm:text-sm text-text-secondary hover:text-highlight transition-all duration-200 group/link active:scale-[0.98]"
             >
-              <Github size={16} />
+              <Github size={15} />
               <span>Source</span>
               <ArrowUpRight
                 size={14}
-                className="opacity-60 sm:opacity-0 -translate-x-1 group-hover/link:opacity-100 group-hover/link:translate-x-0 transition-all duration-200"
+                className="text-text-muted group-hover/link:text-highlight group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-all duration-200"
               />
             </a>
 
@@ -113,20 +78,20 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
                 href={project.demoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-xs sm:text-sm text-text-secondary hover:text-accent active:text-highlight transition-colors py-1 group/link"
+                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-accent/40 hover:border-accent bg-accent/10 hover:bg-accent/20 active:bg-accent/30 text-xs sm:text-sm text-highlight transition-all duration-200 group/link active:scale-[0.98]"
               >
-                <ExternalLink size={16} />
+                <ExternalLink size={15} />
                 <span>Live Demo</span>
                 <ArrowUpRight
                   size={14}
-                  className="opacity-60 sm:opacity-0 -translate-x-1 group-hover/link:opacity-100 group-hover/link:translate-x-0 transition-all duration-200"
+                  className="text-highlight/80 group-hover/link:text-highlight group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-all duration-200"
                 />
               </a>
             )}
           </div>
         </div>
       </div>
-    </div>
+    </article>
   );
 }
 
@@ -142,10 +107,10 @@ export function FeaturedProjects() {
           <SectionHeader title="SELECTED WORK" />
         </AnimatedSection>
 
-        <div className="space-y-16 sm:space-y-20 lg:space-y-28">
+        <div className="divide-y divide-border/70 border-y border-border/70">
           {featuredProjects.map((project, i) => (
             <AnimatedSection key={project.id} delay={i * 0.1}>
-              <ProjectCard project={project} index={i} />
+              <ProjectRow project={project} index={i} />
             </AnimatedSection>
           ))}
         </div>
