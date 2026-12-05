@@ -1,11 +1,18 @@
 "use client";
 
+import { useSyncExternalStore } from "react";
 import { ArrowUp, Mail } from "lucide-react";
 import { Github, Linkedin } from "lucide-brands";
 import { navItems, socialLinks } from "@/lib/data";
 import { SocialTooltip, type SocialItem } from "@/components/ui/social-media";
 
+const emptySubscribe = () => () => {};
+const getClientYear = () => new Date().getFullYear();
+const getServerYear = () => 2026;
+
 export function Footer() {
+  const year = useSyncExternalStore(emptySubscribe, getClientYear, getServerYear);
+
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -49,8 +56,8 @@ export function Footer() {
             >
               AKASH
             </button>
-            <p className="text-xs text-text-muted" suppressHydrationWarning>
-              © {new Date().getFullYear()} Akash Anderson. All rights reserved.
+            <p className="text-xs text-text-muted">
+              © {year} Akash Anderson. All rights reserved.
             </p>
           </div>
 
