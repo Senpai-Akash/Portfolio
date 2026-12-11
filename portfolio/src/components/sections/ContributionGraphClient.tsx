@@ -1,15 +1,25 @@
 "use client";
 
 import { useState, useRef, useCallback } from "react";
+import { useTheme } from "@/components/ThemeProvider";
 import type { ContributionCalendar, ContributionDay } from "@/lib/types";
 
-// ─── EXACT PORTFOLIO COLOR TOKENS ─────────────────────────────
-const LEVEL_COLORS: Record<string, string> = {
+// ─── DARK MODE PORTFOLIO COLOR TOKENS ─────────────────────────
+const DARK_LEVEL_COLORS: Record<string, string> = {
   NONE: "#24343D",
   FIRST_QUARTILE: "#0F4C75",
   SECOND_QUARTILE: "#1D6797",
   THIRD_QUARTILE: "#3282B8",
   FOURTH_QUARTILE: "#BBE1FA",
+};
+
+// ─── BRIGHT MODE SAGE + FOREST COLOR TOKENS ───────────────────
+const LIGHT_LEVEL_COLORS: Record<string, string> = {
+  NONE: "#E6EBE1",
+  FIRST_QUARTILE: "#DCE3D5",
+  SECOND_QUARTILE: "#AFC0A5",
+  THIRD_QUARTILE: "#84977C",
+  FOURTH_QUARTILE: "#334B3D",
 };
 
 const MONTH_NAMES = [
@@ -47,6 +57,8 @@ export function ContributionGraphClient({
   username,
   githubUrl,
 }: ContributionGraphClientProps) {
+  const { theme } = useTheme();
+  const levelColors = theme === "light" ? LIGHT_LEVEL_COLORS : DARK_LEVEL_COLORS;
   const containerRef = useRef<HTMLDivElement>(null);
   const [hoveredDay, setHoveredDay] = useState<{
     day: ContributionDay;
@@ -152,7 +164,7 @@ export function ContributionGraphClient({
               x={m.x}
               y={14}
               fontSize="11"
-              fill="#7a99ad"
+              fill="var(--color-text-muted)"
               fontFamily="var(--font-mono), monospace"
             >
               {m.label}
@@ -166,7 +178,7 @@ export function ContributionGraphClient({
               x={4}
               y={topPadding + dayIndex * step + cellSize * 0.78}
               fontSize="10"
-              fill="#7a99ad"
+              fill="var(--color-text-muted)"
               fontFamily="var(--font-mono), monospace"
             >
               {WEEKDAY_NAMES[dayIndex]}
@@ -178,7 +190,7 @@ export function ContributionGraphClient({
             week.contributionDays.map((day) => {
               const x = leftPadding + colIndex * step;
               const y = topPadding + day.weekday * step;
-              const color = LEVEL_COLORS[day.contributionLevel] ?? LEVEL_COLORS.NONE;
+              const color = levelColors[day.contributionLevel] ?? levelColors.NONE;
 
               return (
                 <rect
@@ -248,7 +260,7 @@ export function ContributionGraphClient({
               <div
                 key={lvl}
                 className="w-[13px] h-[13px] sm:w-[14px] sm:h-[14px] rounded-[3px]"
-                style={{ backgroundColor: LEVEL_COLORS[lvl] }}
+                style={{ backgroundColor: levelColors[lvl] }}
                 title={lvl}
                 aria-hidden="true"
               />

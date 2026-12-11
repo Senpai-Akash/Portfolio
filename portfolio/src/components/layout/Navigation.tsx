@@ -171,7 +171,11 @@ export function Navigation() {
         <div
           className={`pointer-events-auto flex items-center justify-between md:justify-center gap-2.5 sm:gap-4 md:gap-4 lg:gap-5 rounded-full border transition-all duration-300 ${
             isScrolled
-              ? "bg-bg/90 backdrop-blur-2xl border-border-strong shadow-xl shadow-black/35 py-1.5 sm:py-2 px-3.5 sm:px-5"
+              ? theme === "light"
+                ? "bg-bg/92 backdrop-blur-2xl border-border-strong shadow-[0_8px_24px_rgba(38,51,43,0.08)] py-1.5 sm:py-2 px-3.5 sm:px-5"
+                : "bg-bg/90 backdrop-blur-2xl border-border-strong shadow-xl shadow-black/35 py-1.5 sm:py-2 px-3.5 sm:px-5"
+              : theme === "light"
+              ? "bg-bg/82 backdrop-blur-xl border-border shadow-[0_4px_16px_rgba(38,51,43,0.05)] py-2 sm:py-2.5 px-4 sm:px-6"
               : "bg-bg/75 backdrop-blur-xl border-border shadow-lg shadow-black/20 py-2 sm:py-2.5 px-4 sm:px-6"
           } w-full max-w-[calc(100vw-1.75rem)] sm:max-w-xl md:max-w-none md:w-auto`}
         >
@@ -230,7 +234,11 @@ export function Navigation() {
                       type="button"
                       className={`relative group inline-flex items-center px-3.5 lg:px-4 py-1.5 text-xs lg:text-[13px] font-medium tracking-tight border border-dashed transition-colors duration-200 cursor-pointer select-none ${
                         isActive
-                          ? "border-accent/60 bg-surface/30 text-highlight font-semibold shadow-xs"
+                          ? theme === "light"
+                            ? "border-accent/60 bg-[var(--color-highlight-soft)]/80 text-highlight font-semibold"
+                            : "border-accent/60 bg-surface/30 text-highlight font-semibold shadow-xs"
+                          : theme === "light"
+                          ? "border-transparent hover:border-[var(--color-sage)]/60 hover:bg-[var(--color-highlight-soft)]/45 text-text-secondary hover:text-[var(--color-sage)]"
                           : "border-transparent hover:border-border/60 hover:bg-surface-subtle/30 text-text-secondary hover:text-text-primary"
                       }`}
                     >

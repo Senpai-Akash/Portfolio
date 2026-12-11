@@ -6,11 +6,14 @@ import { ArrowDown } from "lucide-react";
 import { Github } from "lucide-brands";
 import { siteConfig } from "@/lib/data";
 import { useLoading } from "@/components/LoadingProvider";
+import { useTheme } from "@/components/ThemeProvider";
 import { AsciiPortrait } from "@/components/ui/AsciiPortrait";
 
 export function Hero() {
   const prefersReducedMotion = useReducedMotion();
   const { isLoading } = useLoading();
+  const { theme } = useTheme();
+  const isLight = theme === "light";
 
   const containerVariants = {
     hidden: {},
@@ -46,14 +49,22 @@ export function Hero() {
           >
             <motion.h1
               variants={itemVariants}
-              className="name-display text-[clamp(2.75rem,8vw,9.5rem)] text-highlight mb-4 sm:mb-6 tracking-tight break-words drop-shadow-[0_4px_16px_rgba(27,38,44,0.95)] pointer-events-none select-none"
+              className={`name-display text-[clamp(2.75rem,8vw,9.5rem)] text-highlight mb-4 sm:mb-6 tracking-tight break-words pointer-events-none select-none ${
+                isLight
+                  ? "drop-shadow-[0_2px_12px_rgba(244,245,239,0.92)]"
+                  : "drop-shadow-[0_4px_16px_rgba(27,38,44,0.95)]"
+              }`}
             >
               Akash Anderson
             </motion.h1>
 
             <motion.p
               variants={itemVariants}
-              className="body-lg max-w-md mb-8 sm:mb-10 text-text-secondary text-sm sm:text-base md:text-lg leading-relaxed drop-shadow-[0_2px_8px_rgba(27,38,44,0.9)] pointer-events-none select-none"
+              className={`body-lg max-w-md mb-8 sm:mb-10 text-text-secondary text-sm sm:text-base md:text-lg leading-relaxed pointer-events-none select-none ${
+                isLight
+                  ? "drop-shadow-[0_1px_6px_rgba(244,245,239,0.9)]"
+                  : "drop-shadow-[0_2px_8px_rgba(27,38,44,0.9)]"
+              }`}
             >
               Building thoughtful software and exploring the boundaries of what
               technology can do. Focused on creating tools and experiences that
@@ -110,7 +121,13 @@ export function Hero() {
               />
 
               {/* Interactive ASCII Portrait Canvas */}
-              <div className="relative w-full h-full drop-shadow-[0_20px_45px_rgba(15,76,117,0.4)]">
+              <div
+                className={`relative w-full h-full ${
+                  isLight
+                    ? "drop-shadow-[0_16px_36px_rgba(51,75,61,0.14)]"
+                    : "drop-shadow-[0_20px_45px_rgba(15,76,117,0.4)]"
+                }`}
+              >
                 <AsciiPortrait imageSrc="/images/akash-portrait.png" className="w-full h-full" />
               </div>
             </div>

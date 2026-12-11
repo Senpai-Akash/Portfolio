@@ -120,7 +120,7 @@ export function Preloader({ onComplete }: PreloaderProps) {
               transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
               className="text-center"
             >
-              <h1 className="font-heading font-bold text-5xl xs:text-6xl sm:text-7xl md:text-8xl lg:text-9xl tracking-tight text-highlight select-none drop-shadow-[0_0_35px_rgba(50,130,184,0.35)]">
+              <h1 className="font-heading font-bold text-5xl xs:text-6xl sm:text-7xl md:text-8xl lg:text-9xl tracking-tight text-highlight select-none">
                 Akash
               </h1>
             </motion.div>
@@ -135,7 +135,7 @@ export function Preloader({ onComplete }: PreloaderProps) {
               className="h-[2px] w-40 sm:w-56 md:w-60 max-w-[240px] bg-surface-subtle/80 rounded-full overflow-hidden mt-6 relative"
             >
               <div
-                className="h-full bg-gradient-to-r from-accent to-highlight shadow-[0_0_12px_rgba(50,130,184,0.8)] transition-all duration-75 ease-out"
+                className="h-full bg-gradient-to-r from-accent to-highlight transition-all duration-75 ease-out"
                 style={{ width: `${progress}%` }}
               />
             </motion.div>

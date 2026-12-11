@@ -6,10 +6,13 @@ import { ArrowUpRight } from "lucide-react";
 import { AnimatedSection } from "@/components/ui/AnimatedSection";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { BlurredStagger } from "@/components/ui/blurred-stagger-text";
+import { useTheme } from "@/components/ThemeProvider";
 import { timelineEntries } from "@/lib/data";
 import type { TimelineEntry } from "@/lib/types";
 
 export function Background() {
+  const { theme } = useTheme();
+  const isLight = theme === "light";
   const sectionRef = useRef<HTMLElement>(null);
   const timelineRef = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion();
@@ -93,7 +96,11 @@ export function Background() {
             <motion.div
               aria-hidden="true"
               style={{ height: lineHeight }}
-              className="absolute left-[18px] sm:left-[22px] md:left-1/2 -translate-x-1/2 top-4 w-[2px] bg-gradient-to-b from-accent via-accent to-highlight shadow-[0_0_12px_rgba(50,130,184,0.55)] origin-top z-0"
+              className={`absolute left-[18px] sm:left-[22px] md:left-1/2 -translate-x-1/2 top-4 w-[2px] origin-top z-0 ${
+                isLight
+                  ? "bg-gradient-to-b from-[var(--color-sage)] via-accent to-accent"
+                  : "bg-gradient-to-b from-accent via-accent to-highlight shadow-[0_0_12px_rgba(50,130,184,0.55)]"
+              }`}
             />
           ) : (
             <div
@@ -117,6 +124,7 @@ export function Background() {
                   isLeft={isLeft}
                   isActive={isActive}
                   isCompleted={isCompleted}
+                  isLight={isLight}
                   prefersReducedMotion={!!prefersReducedMotion}
                   ref={(el) => {
                     itemRefs.current[index] = el;
@@ -137,11 +145,12 @@ interface TimelineEntryRowProps {
   isLeft: boolean;
   isActive: boolean;
   isCompleted: boolean;
+  isLight: boolean;
   prefersReducedMotion: boolean;
 }
 
 const TimelineEntryRow = forwardRef<HTMLDivElement, TimelineEntryRowProps>(
-  ({ entry, index, isLeft, isActive, isCompleted, prefersReducedMotion }, ref) => {
+  ({ entry, index, isLeft, isActive, isCompleted, isLight, prefersReducedMotion }, ref) => {
     return (
       <div
         ref={ref}
@@ -154,9 +163,13 @@ const TimelineEntryRow = forwardRef<HTMLDivElement, TimelineEntryRowProps>(
           <div
             className={`w-7 h-7 sm:w-8 sm:h-8 md:w-9 md:h-9 rounded-full border transition-all duration-300 flex items-center justify-center ${
               isActive
-                ? "bg-bg border-accent shadow-[0_0_16px_rgba(50,130,184,0.6)] scale-110"
+                ? isLight
+                  ? "bg-surface border-accent shadow-[0_0_0_4px_#DCE3D5] scale-110"
+                  : "bg-bg border-accent shadow-[0_0_16px_rgba(50,130,184,0.6)] scale-110"
                 : isCompleted
-                ? "bg-bg border-accent/70 shadow-[0_0_8px_rgba(50,130,184,0.25)]"
+                ? isLight
+                  ? "bg-surface border-[var(--color-sage)]"
+                  : "bg-bg border-accent/70 shadow-[0_0_8px_rgba(50,130,184,0.25)]"
                 : "bg-bg border-border/80 group-hover:border-border-strong"
             }`}
           >

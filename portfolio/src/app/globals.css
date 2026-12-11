@@ -39,7 +39,9 @@
   /* Brand */
   --color-accent:         #3282B8;
   --color-accent-hover:   #2a6f9e;
+  --color-sage:           #3282B8;
   --color-highlight:      #BBE1FA;
+  --color-highlight-soft: rgba(50, 130, 184, 0.15);
 
   /* Text */
   --color-text-primary:   #FFFFFF;
@@ -63,32 +65,40 @@
   color-scheme: dark;
 }
 
-/* Light theme — variables ready, values to be defined later */
+/* Bright theme — Sage + Forest editorial palette */
 [data-theme="light"] {
-  --color-bg:             #F8FAFC;
-  --color-background:     #F8FAFC;
+  /* Surfaces */
+  --color-bg:             #F4F5EF;
+  --color-background:     #F4F5EF;
   --color-surface:        #FFFFFF;
-  --color-surface-hover:  #F1F5F9;
-  --color-surface-subtle: #E2E8F0;
+  --color-surface-hover:  #F9FAF6;
+  --color-surface-subtle: #EAECE4;
 
-  --color-accent:         #2563EB;
-  --color-accent-hover:   #1D4ED8;
-  --color-highlight:      #1E293B;
+  /* Brand */
+  --color-accent:         #334B3D;
+  --color-accent-hover:   #263B2F;
+  --color-sage:           #84977C;
+  --color-highlight:      #334B3D;
+  --color-highlight-soft: #DCE3D5;
 
-  --color-text-primary:   #0F172A;
-  --color-foreground:     #0F172A;
-  --color-text-secondary: #475569;
-  --color-text-muted:     #94A3B8;
+  /* Text */
+  --color-text-primary:   #26332B;
+  --color-foreground:     #26332B;
+  --color-text-secondary: #68756A;
+  --color-text-muted:     #68756A;
 
-  --color-border:         rgba(15, 23, 42, 0.08);
-  --color-border-strong:  rgba(15, 23, 42, 0.15);
+  /* Borders */
+  --color-border:         #D9DED5;
+  --color-border-strong:  #BFC7B9;
 
-  --shadow-sm:  0 1px 2px rgba(0, 0, 0, 0.05);
-  --shadow-md:  0 4px 12px rgba(0, 0, 0, 0.08);
-  --shadow-lg:  0 8px 32px rgba(0, 0, 0, 0.12);
+  /* Shadows */
+  --shadow-sm:  0 1px 2px rgba(38, 51, 43, 0.04);
+  --shadow-md:  0 4px 12px rgba(38, 51, 43, 0.06);
+  --shadow-lg:  0 8px 28px rgba(38, 51, 43, 0.08);
 
-  --color-overlay:        rgba(248, 250, 252, 0.85);
-  --color-overlay-light:  rgba(248, 250, 252, 0.5);
+  /* Overlays */
+  --color-overlay:        rgba(244, 245, 239, 0.88);
+  --color-overlay-light:  rgba(244, 245, 239, 0.55);
 
   color-scheme: light;
 }
@@ -256,6 +266,11 @@ body {
 ::selection {
   background: rgba(50, 130, 184, 0.3);
   color: var(--color-highlight);
+}
+
+[data-theme="light"] ::selection {
+  background: rgba(132, 151, 124, 0.32);
+  color: #26332B;
 }
 
 /* ============================================================

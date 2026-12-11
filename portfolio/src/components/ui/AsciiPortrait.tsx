@@ -159,22 +159,42 @@ export function AsciiPortrait({
         const x = c * cellWidth + cellWidth / 2;
         const y = r * cellHeight + cellHeight / 2;
 
-        // Portfolio color mapping:
+        // Portfolio color mapping (theme-aware for Dark and Bright Sage+Forest modes):
+        const isLight =
+          typeof document !== "undefined" &&
+          document.documentElement.getAttribute("data-theme") === "light";
+
         let baseColor: string;
-        // Accent red detection for lapel badge:
-        if (red > 120 && red > green * 1.5 && red > blue * 1.8) {
-          baseColor = "rgba(239, 68, 68, 0.95)"; // lapel badge accent
-        } else if (lum < 0.22) {
-          baseColor = "rgba(15, 76, 117, 0.75)"; // deep navy shadow
-        } else if (lum < 0.52) {
-          baseColor = "rgba(50, 130, 184, 0.9)"; // electric accent
-        } else if (lum < 0.78) {
-          baseColor = "rgba(187, 225, 250, 0.95)"; // highlight
+        if (isLight) {
+          if (red > 120 && red > green * 1.5 && red > blue * 1.8) {
+            baseColor = "rgba(180, 62, 54, 0.92)"; // muted lapel badge accent
+          } else if (lum < 0.25) {
+            baseColor = "rgba(38, 51, 43, 0.90)"; // deep charcoal green (#26332B)
+          } else if (lum < 0.55) {
+            baseColor = "rgba(51, 75, 61, 0.85)"; // forest green (#334B3D)
+          } else if (lum < 0.80) {
+            baseColor = "rgba(132, 151, 124, 0.84)"; // sage green (#84977C)
+          } else {
+            baseColor = "rgba(132, 151, 124, 0.45)"; // soft sage on ivory
+          }
         } else {
-          baseColor = "rgba(255, 255, 255, 1.0)"; // pure white specular
+          // Accent red detection for lapel badge:
+          if (red > 120 && red > green * 1.5 && red > blue * 1.8) {
+            baseColor = "rgba(239, 68, 68, 0.95)"; // lapel badge accent
+          } else if (lum < 0.22) {
+            baseColor = "rgba(15, 76, 117, 0.75)"; // deep navy shadow
+          } else if (lum < 0.52) {
+            baseColor = "rgba(50, 130, 184, 0.9)"; // electric accent
+          } else if (lum < 0.78) {
+            baseColor = "rgba(187, 225, 250, 0.95)"; // highlight
+          } else {
+            baseColor = "rgba(255, 255, 255, 1.0)"; // pure white specular
+          }
         }
 
-        const highlightColor = "rgba(187, 225, 250, 1.0)";
+        const highlightColor = isLight
+          ? "rgba(51, 75, 61, 1.0)"
+          : "rgba(187, 225, 250, 1.0)";
 
         newParticles.push({
           x0: x,
@@ -215,9 +235,18 @@ export function AsciiPortrait({
       buildGrid();
     };
 
+    const themeObserver = new MutationObserver(() => {
+      buildGrid();
+    });
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
+    });
+
     window.addEventListener("resize", handleResize);
     return () => {
       window.removeEventListener("resize", handleResize);
+      themeObserver.disconnect();
     };
   }, [imageSrc, buildGrid]);
 
