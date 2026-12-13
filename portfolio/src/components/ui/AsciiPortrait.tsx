@@ -5,6 +5,17 @@ import { useEffect, useRef, useState, useCallback } from "react";
 // Carefully calibrated character density ramp from lowest to highest optical density
 const DENSITY_RAMP = " .,:;irsXA253hMHGS#9B&@";
 
+// Dedicated Bright Mode ASCII Portrait palette — full-opacity ink-like richness
+const BRIGHT_PALETTE = {
+  deepMidnight: "#102630", // Deepest shadows, hair & dark facial regions
+  darkPetrol: "#183F4B",   // Main shadows & facial contours
+  richTeal: "#246273",     // Dominant mid-tone characters
+  mutedTeal: "#397F87",    // Secondary highlights & illuminated regions
+  burntCopper: "#A34F3C",  // Restrained warm facial & clothing accents
+  warmCopper: "#C18A68",   // Small, selective highlights
+  hover: "#102630",        // Cursor highlight
+} as const;
+
 interface AsciiParticle {
   x0: number; // Home grid X
   y0: number; // Home grid Y
@@ -134,6 +145,10 @@ export function AsciiPortrait({
     offCtx.drawImage(img, srcX, srcY, srcW, srcH, 0, 0, cols, rows);
     const pixelData = offCtx.getImageData(0, 0, cols, rows).data;
 
+    const isLight =
+      typeof document !== "undefined" &&
+      document.documentElement.getAttribute("data-theme") === "light";
+
     const newParticles: AsciiParticle[] = [];
 
     for (let r = 0; r < rows; r++) {
@@ -147,35 +162,42 @@ export function AsciiPortrait({
         // Transparent background in the source cut-out is skipped
         if (alpha < 35) continue;
 
-        // Calculate luminance with tone mapping curve
+        // Use the exact same tone mapping curve as Dark Mode for crisp facial fidelity
         const rawLum = (0.299 * red + 0.587 * green + 0.114 * blue) / 255;
         const lum = mapTones(rawLum);
 
-        // Map to character density ramp
-        const rampIdx = Math.floor(lum * DENSITY_RAMP.length);
-        const char = DENSITY_RAMP[Math.min(DENSITY_RAMP.length - 1, Math.max(0, rampIdx))];
+        // On light backgrounds, darker source pixels map to denser ink characters while
+        // keeping mid-tone and highlight facial planes substantial (0.28..1.0) for ink-like weight.
+        const brightDensity = Math.min(1, Math.max(0.28, 1 - lum * 0.72));
+        const rampIdx = isLight
+          ? Math.floor(brightDensity * DENSITY_RAMP.length)
+          : Math.floor(lum * DENSITY_RAMP.length);
+        const char =
+          DENSITY_RAMP[Math.min(DENSITY_RAMP.length - 1, Math.max(0, rampIdx))];
 
         // Cell center coordinates
         const x = c * cellWidth + cellWidth / 2;
         const y = r * cellHeight + cellHeight / 2;
 
-        // Portfolio color mapping (theme-aware for Dark and Bright Sage+Forest modes):
-        const isLight =
-          typeof document !== "undefined" &&
-          document.documentElement.getAttribute("data-theme") === "light";
-
+        // Multi-tonal color mapping (Bright Mode uses full-opacity dark-dominant palette; Dark Mode untouched)
         let baseColor: string;
         if (isLight) {
-          if (red > 120 && red > green * 1.5 && red > blue * 1.8) {
-            baseColor = "rgba(180, 62, 54, 0.92)"; // muted lapel badge accent
-          } else if (lum < 0.25) {
-            baseColor = "rgba(38, 51, 43, 0.90)"; // deep charcoal green (#26332B)
-          } else if (lum < 0.55) {
-            baseColor = "rgba(51, 75, 61, 0.85)"; // forest green (#334B3D)
-          } else if (lum < 0.80) {
-            baseColor = "rgba(132, 151, 124, 0.84)"; // sage green (#84977C)
+          const isWarmAccent =
+            (red > 120 && red > green * 1.5 && red > blue * 1.8) ||
+            (red > blue * 1.45 && green < red * 0.78 && lum >= 0.30 && lum < 0.65);
+
+          if (isWarmAccent) {
+            baseColor = BRIGHT_PALETTE.burntCopper;
+          } else if (lum < 0.34) {
+            baseColor = BRIGHT_PALETTE.deepMidnight;
+          } else if (lum < 0.56) {
+            baseColor = BRIGHT_PALETTE.darkPetrol;
+          } else if (lum < 0.76) {
+            baseColor = BRIGHT_PALETTE.richTeal;
+          } else if (lum < 0.89) {
+            baseColor = BRIGHT_PALETTE.mutedTeal;
           } else {
-            baseColor = "rgba(132, 151, 124, 0.45)"; // soft sage on ivory
+            baseColor = BRIGHT_PALETTE.warmCopper;
           }
         } else {
           // Accent red detection for lapel badge:
@@ -193,7 +215,7 @@ export function AsciiPortrait({
         }
 
         const highlightColor = isLight
-          ? "rgba(51, 75, 61, 1.0)"
+          ? BRIGHT_PALETTE.hover
           : "rgba(187, 225, 250, 1.0)";
 
         newParticles.push({
@@ -297,9 +319,12 @@ export function AsciiPortrait({
       const mouseRadiusSq = mouseRadius * mouseRadius;
 
       // Crisp monospace typography matched strictly to cell width for zero horizontal bleeding
+      const isLightMode =
+        typeof document !== "undefined" &&
+        document.documentElement.getAttribute("data-theme") === "light";
       const cellW = cellWidthRef.current || (width / 200);
-      const fontSize = Math.max(3.8, Math.min(8.5, cellW * 1.55));
-      ctx.font = `600 ${fontSize}px "JetBrains Mono", ui-monospace, monospace`;
+      const fontSize = Math.max(3.8, Math.min(8.8, cellW * (isLightMode ? 1.66 : 1.55)));
+      ctx.font = `${isLightMode ? 700 : 600} ${fontSize}px "JetBrains Mono", ui-monospace, monospace`;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
 

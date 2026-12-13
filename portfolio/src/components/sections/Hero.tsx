@@ -8,6 +8,7 @@ import { siteConfig } from "@/lib/data";
 import { useLoading } from "@/components/LoadingProvider";
 import { useTheme } from "@/components/ThemeProvider";
 import { AsciiPortrait } from "@/components/ui/AsciiPortrait";
+import { HalftonePortrait } from "@/components/ui/HalftonePortrait";
 
 export function Hero() {
   const prefersReducedMotion = useReducedMotion();
@@ -45,14 +46,14 @@ export function Hero() {
             variants={containerVariants}
             initial="hidden"
             animate={isLoading ? "hidden" : "visible"}
-            className="relative z-20 lg:col-span-7 xl:col-span-6 max-w-xl lg:max-w-2xl mx-auto lg:mx-0 w-full flex flex-col justify-center text-center lg:text-left items-center lg:items-start pointer-events-none select-none py-10 lg:py-0"
+            className="relative z-20 lg:col-span-6 xl:col-span-5 max-w-xl mx-auto lg:mx-0 w-full flex flex-col justify-center text-center lg:text-left items-center lg:items-start pointer-events-none select-none py-10 lg:py-0"
           >
             <motion.h1
               variants={itemVariants}
-              className={`name-display text-[clamp(2.75rem,8vw,9.5rem)] text-highlight mb-4 sm:mb-6 tracking-tight break-words pointer-events-none select-none ${
+              className={`name-display text-highlight mb-4 sm:mb-6 tracking-tight break-words pointer-events-none select-none ${
                 isLight
-                  ? "drop-shadow-[0_2px_12px_rgba(244,245,239,0.92)]"
-                  : "drop-shadow-[0_4px_16px_rgba(27,38,44,0.95)]"
+                  ? "text-[clamp(2.9rem,7.2vw,8.25rem)] leading-[0.96] drop-shadow-[0_2px_12px_rgba(244,245,239,0.92)]"
+                  : "text-[clamp(2.75rem,8vw,9.5rem)] drop-shadow-[0_4px_16px_rgba(27,38,44,0.95)]"
               }`}
             >
               Akash Anderson
@@ -99,36 +100,59 @@ export function Hero() {
             </motion.div>
           </motion.div>
 
-          {/* Right Column: High-Resolution ASCII Character Portrait (Serves as centered background on mobile/tablet and right column on desktop) */}
+          {/* Right Column: Bright Mode Editorial Duotone Portrait / Dark Mode ASCII Portrait */}
           <motion.div
             initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 35, scale: 0.98 }}
             animate={isLoading ? { opacity: 0 } : { opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.9, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="absolute inset-0 lg:relative lg:inset-auto lg:col-span-5 xl:col-span-6 flex items-center justify-center lg:justify-end w-full z-0 lg:z-10 pointer-events-auto overflow-hidden lg:overflow-visible"
+            className={`${
+              isLight
+                ? "relative lg:col-span-6 xl:col-span-7 flex items-end justify-center lg:justify-end w-full z-10 pointer-events-none"
+                : "absolute inset-0 lg:relative lg:inset-auto lg:col-span-6 xl:col-span-7 flex items-center justify-center lg:justify-end w-full z-0 lg:z-10 pointer-events-auto overflow-hidden lg:overflow-visible"
+            }`}
           >
-            {/* Breakout Container: Centered in the background on mobile/tablet, right breakout on desktop */}
-            <div className="relative lg:absolute lg:right-[-6%] xl:right-[-4%] 2xl:right-[2%] lg:top-1/2 lg:-translate-y-1/2 w-full max-w-[420px] sm:max-w-[500px] md:max-w-[580px] lg:max-w-none lg:w-[680px] xl:w-[780px] 2xl:w-[840px] h-[520px] sm:h-[620px] md:h-[700px] lg:h-[780px] xl:h-[860px] 2xl:h-[920px] flex flex-col items-center lg:items-end opacity-70 sm:opacity-80 lg:opacity-100 transition-opacity pointer-events-auto">
-              {/* Backlight Ambient Glow for Silhouette Depth */}
-              <div
-                aria-hidden="true"
-                className="absolute top-1/4 left-1/2 -translate-x-1/2 lg:left-auto lg:translate-x-0 lg:right-16 w-[360px] sm:w-[480px] lg:w-[620px] xl:w-[720px] h-[400px] sm:h-[540px] lg:h-[700px] xl:h-[800px] rounded-full bg-accent/20 blur-[100px] sm:blur-[140px] pointer-events-none -z-10"
-              />
+            {/* Breakout Container (Bright Mode shifted upward cleanly without translate-y conflict) */}
+            <div
+              className={`relative w-full ${
+                isLight
+                  ? "-mt-3 sm:-mt-4 lg:mt-0 lg:absolute lg:right-[-23%] xl:right-[-19%] 2xl:right-[-13%] lg:top-[calc(50%-48px)] lg:-translate-y-1/2 max-w-[380px] sm:max-w-[460px] md:max-w-[520px] lg:max-w-none lg:w-[660px] xl:w-[760px] 2xl:w-[820px] h-[380px] sm:h-[460px] md:h-[520px] lg:h-[760px] xl:h-[840px] 2xl:h-[900px]"
+                  : "lg:absolute lg:right-[-14%] xl:right-[-10%] 2xl:right-[-6%] lg:top-1/2 lg:-translate-y-1/2 max-w-[420px] sm:max-w-[500px] md:max-w-[580px] lg:max-w-none lg:w-[680px] xl:w-[780px] 2xl:w-[840px] h-[520px] sm:h-[620px] md:h-[700px] lg:h-[780px] xl:h-[860px] 2xl:h-[920px] opacity-70 sm:opacity-80 lg:opacity-100 pointer-events-auto"
+              } flex flex-col items-center lg:items-end transition-opacity`}
+            >
+              {/* Backlight Ambient Glow for Silhouette Depth (Dark Mode only) */}
+              {!isLight && (
+                <>
+                  <div
+                    aria-hidden="true"
+                    className="absolute top-1/4 left-1/2 -translate-x-1/2 lg:left-auto lg:translate-x-0 lg:right-16 w-[360px] sm:w-[480px] lg:w-[620px] xl:w-[720px] h-[400px] sm:h-[540px] lg:h-[700px] xl:h-[800px] rounded-full bg-accent/20 blur-[100px] sm:blur-[140px] pointer-events-none -z-10"
+                  />
 
-              {/* Secondary Soft Depth Rim Glow */}
-              <div
-                aria-hidden="true"
-                className="absolute top-12 left-1/2 -translate-x-1/2 lg:left-auto lg:translate-x-0 lg:right-28 w-[260px] sm:w-[360px] lg:w-[480px] h-[260px] sm:h-[360px] lg:h-[480px] rounded-full bg-surface/35 blur-[80px] sm:blur-[110px] pointer-events-none -z-10"
-              />
+                  <div
+                    aria-hidden="true"
+                    className="absolute top-12 left-1/2 -translate-x-1/2 lg:left-auto lg:translate-x-0 lg:right-28 w-[260px] sm:w-[360px] lg:w-[480px] h-[260px] sm:h-[360px] lg:h-[480px] rounded-full bg-surface/35 blur-[80px] sm:blur-[110px] pointer-events-none -z-10"
+                  />
+                </>
+              )}
 
-              {/* Interactive ASCII Portrait Canvas */}
+              {/* Portrait Canvas */}
               <div
                 className={`relative w-full h-full ${
                   isLight
-                    ? "drop-shadow-[0_16px_36px_rgba(51,75,61,0.14)]"
+                    ? ""
                     : "drop-shadow-[0_20px_45px_rgba(15,76,117,0.4)]"
                 }`}
               >
-                <AsciiPortrait imageSrc="/images/akash-portrait.png" className="w-full h-full" />
+                {isLight ? (
+                  <HalftonePortrait
+                    imageSrc="/images/akash-portrait.png"
+                    className="w-full h-full"
+                  />
+                ) : (
+                  <AsciiPortrait
+                    imageSrc="/images/akash-portrait.png"
+                    className="w-full h-full"
+                  />
+                )}
               </div>
             </div>
           </motion.div>
