@@ -275,7 +275,10 @@ export function Navigation() {
 
             {/* Theme Toggle Button with Corner Reticle styling */}
             <button
-              onClick={toggleTheme}
+              onClick={(e) => {
+                const rect = e.currentTarget.getBoundingClientRect();
+                toggleTheme([rect.left + rect.width / 2, rect.top + rect.height / 2]);
+              }}
               className="relative group w-8 h-8 lg:w-8.5 lg:h-8.5 ml-1 flex items-center justify-center border border-dashed border-border/40 hover:border-accent/60 text-text-muted hover:text-text-primary hover:bg-surface-subtle/30 transition-all duration-200 cursor-pointer"
               aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
             >
@@ -305,7 +308,10 @@ export function Navigation() {
 
             {/* Theme Toggle */}
             <button
-              onClick={toggleTheme}
+              onClick={(e) => {
+                const rect = e.currentTarget.getBoundingClientRect();
+                toggleTheme([rect.left + rect.width / 2, rect.top + rect.height / 2]);
+              }}
               className="relative group w-8.5 h-8.5 flex items-center justify-center border border-dashed border-border/40 text-text-muted active:text-text-primary active:bg-surface-subtle/30 cursor-pointer"
               aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
             >
