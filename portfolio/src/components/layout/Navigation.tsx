@@ -169,15 +169,15 @@ export function Navigation() {
         }`}
       >
         <div
-          className={`pointer-events-auto flex items-center justify-between md:justify-center gap-2.5 sm:gap-4 md:gap-4 lg:gap-5 rounded-full border transition-all duration-300 ${
+          className={`pointer-events-auto flex items-center justify-between md:justify-center gap-2 sm:gap-3.5 md:gap-3 lg:gap-5 rounded-full border transition-all duration-300 ${
             isScrolled
               ? theme === "light"
-                ? "bg-bg/92 backdrop-blur-2xl border-border-strong shadow-[0_8px_24px_rgba(38,51,43,0.08)] py-1.5 sm:py-2 px-3.5 sm:px-5"
-                : "bg-bg/90 backdrop-blur-2xl border-border-strong shadow-xl shadow-black/35 py-1.5 sm:py-2 px-3.5 sm:px-5"
+                ? "bg-bg/92 backdrop-blur-2xl border-border-strong shadow-[0_8px_24px_rgba(38,51,43,0.08)] py-1.5 sm:py-2 px-3 sm:px-5 md:px-4 lg:px-5"
+                : "bg-bg/90 backdrop-blur-2xl border-border-strong shadow-xl shadow-black/35 py-1.5 sm:py-2 px-3 sm:px-5 md:px-4 lg:px-5"
               : theme === "light"
-              ? "bg-bg/82 backdrop-blur-xl border-border shadow-[0_4px_16px_rgba(38,51,43,0.05)] py-2 sm:py-2.5 px-4 sm:px-6"
-              : "bg-bg/75 backdrop-blur-xl border-border shadow-lg shadow-black/20 py-2 sm:py-2.5 px-4 sm:px-6"
-          } w-full max-w-[calc(100vw-1.75rem)] sm:max-w-xl md:max-w-none md:w-auto`}
+              ? "bg-bg/82 backdrop-blur-xl border-border shadow-[0_4px_16px_rgba(38,51,43,0.05)] py-1.5 sm:py-2.5 px-3.5 sm:px-6 md:px-4 lg:px-6"
+              : "bg-bg/75 backdrop-blur-xl border-border shadow-lg shadow-black/20 py-1.5 sm:py-2.5 px-3.5 sm:px-6 md:px-4 lg:px-6"
+          } w-full max-w-[calc(100vw-1.25rem)] sm:max-w-xl md:max-w-none md:w-auto`}
         >
           {/* Logo / Brand with Tech Reticles (Compact initial "A", typed out to "Akash" on hover/click) */}
           <a
@@ -214,12 +214,12 @@ export function Navigation() {
           <div className="hidden md:block w-px h-4 bg-border/60" />
 
           {/* Desktop Navigation with Apple-Style Spring Dock Magnification */}
-          <div className="hidden md:flex items-center gap-2 lg:gap-2.5">
+          <div className="hidden md:flex items-center gap-1 lg:gap-2.5">
             <Dock
               variant="navbar"
               distance={110}
               magnification={1.12}
-              className="flex items-center gap-2 lg:gap-2.5"
+              className="flex items-center gap-1 lg:gap-2.5"
             >
               {navItems.map((item) => {
                 const isActive = activeSection === item.href;
@@ -232,7 +232,7 @@ export function Navigation() {
                   >
                     <button
                       type="button"
-                      className={`relative group inline-flex items-center px-3.5 lg:px-4 py-1.5 text-xs lg:text-[13px] font-medium tracking-tight border border-dashed transition-colors duration-200 cursor-pointer select-none ${
+                      className={`relative group inline-flex items-center px-2.5 lg:px-4 py-1.5 text-xs lg:text-[13px] font-medium tracking-tight border border-dashed transition-colors duration-200 cursor-pointer select-none ${
                         isActive
                           ? theme === "light"
                             ? "border-accent/60 bg-[var(--color-highlight-soft)]/80 text-highlight font-semibold"
@@ -292,14 +292,14 @@ export function Navigation() {
             {/* Quick Copy Email button on Mobile */}
             <button
               onClick={handleCopyEmail}
-              className="relative group inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium border border-dashed border-accent/40 bg-accent/15 text-highlight cursor-pointer active:scale-95 transition-all"
+              className="relative group inline-flex items-center gap-1 px-2.5 min-h-[40px] text-xs font-medium border border-dashed border-accent/40 bg-accent/15 text-highlight cursor-pointer active:scale-95 transition-all"
               aria-label="Copy email address"
             >
               <CornerBrackets highlight size="sm" />
               {copied ? (
-                <Check size={13} className="text-highlight" />
+                <Check size={14} className="text-highlight" />
               ) : (
-                <Copy size={13} className="text-highlight/80" />
+                <Copy size={14} className="text-highlight/80" />
               )}
               <span className="hidden xs:inline text-[11px]">
                 {copied ? "Copied" : "Email"}
@@ -312,7 +312,7 @@ export function Navigation() {
                 const rect = e.currentTarget.getBoundingClientRect();
                 toggleTheme([rect.left + rect.width / 2, rect.top + rect.height / 2]);
               }}
-              className="relative group w-8.5 h-8.5 flex items-center justify-center border border-dashed border-border/40 text-text-muted active:text-text-primary active:bg-surface-subtle/30 cursor-pointer"
+              className="relative group w-10 h-10 flex items-center justify-center border border-dashed border-border/40 text-text-muted active:text-text-primary active:bg-surface-subtle/30 cursor-pointer"
               aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
             >
               <CornerBrackets size="sm" />
@@ -322,7 +322,7 @@ export function Navigation() {
             {/* Menu Open/Close Toggle */}
             <button
               onClick={() => setIsMobileOpen(!isMobileOpen)}
-              className="relative group w-8.5 h-8.5 flex items-center justify-center border border-dashed border-border/40 text-text-primary active:bg-surface-subtle/30 cursor-pointer ml-0.5"
+              className="relative group w-10 h-10 flex items-center justify-center border border-dashed border-border/40 text-text-primary active:bg-surface-subtle/30 cursor-pointer"
               aria-label="Toggle navigation menu"
               aria-expanded={isMobileOpen}
             >
@@ -357,9 +357,11 @@ export function Navigation() {
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: idx * 0.04 + 0.08, duration: 0.2 }}
                     onClick={() => handleNavClick(item.href)}
-                    className={`relative group w-full text-left py-3 px-4.5 border border-dashed transition-all duration-200 cursor-pointer flex items-center justify-between ${
+                    className={`relative group w-full text-left py-3.5 px-4.5 min-h-[48px] border border-dashed transition-all duration-200 cursor-pointer flex items-center justify-between ${
                       isActive
-                        ? "border-accent/70 bg-surface/30 text-highlight"
+                        ? theme === "light"
+                          ? "border-accent/70 bg-[var(--color-highlight-soft)]/75 text-highlight"
+                          : "border-accent/70 bg-surface/30 text-highlight"
                         : "border-border/30 hover:border-border/70 text-text-secondary active:text-text-primary"
                     }`}
                   >

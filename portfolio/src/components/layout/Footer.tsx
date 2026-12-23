@@ -67,7 +67,7 @@ export function Footer() {
               <button
                 key={item.href}
                 onClick={() => handleNavClick(item.href)}
-                className="text-xs sm:text-sm text-text-muted hover:text-text-primary active:text-highlight transition-colors py-1 cursor-pointer"
+                className="text-xs sm:text-sm text-text-muted hover:text-text-primary active:text-highlight transition-colors py-2 px-1 min-h-[40px] cursor-pointer"
               >
                 {item.label}
               </button>

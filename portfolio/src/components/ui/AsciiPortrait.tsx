@@ -307,6 +307,7 @@ export function AsciiPortrait({
     if (!ctx) return;
 
     const startTime = performance.now();
+    let lastFrameTime = 0;
 
     const render = (time: number) => {
       // Skip rendering when inactive or scrolled out of view — saves CPU/battery
@@ -315,11 +316,19 @@ export function AsciiPortrait({
         return;
       }
 
-      const elapsed = (time - startTime) * 0.001;
-
       const dpr = Math.min(typeof window !== "undefined" ? window.devicePixelRatio || 1 : 1, 2);
       const width = canvas.width / dpr;
       const height = canvas.height / dpr;
+      const isMobilePerf = width < 520 || (navigator.hardwareConcurrency ?? 4) <= 2;
+
+      // Throttle mobile/low-end devices to ~30fps to save battery & prevent jank
+      if (isMobilePerf && time - lastFrameTime < 33) {
+        animFrameIdRef.current = requestAnimationFrame(render);
+        return;
+      }
+      lastFrameTime = time;
+
+      const elapsed = (time - startTime) * 0.001;
 
       ctx.clearRect(0, 0, width, height);
 

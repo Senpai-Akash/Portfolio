@@ -26,7 +26,7 @@ export async function Engineering() {
           <ContributionGraph />
         </AnimatedSection>
 
-        <div className="grid lg:grid-cols-[1fr,1.5fr] gap-8 sm:gap-12 lg:gap-16">
+        <div className="grid md:grid-cols-[1fr,1.35fr] lg:grid-cols-[1fr,1.5fr] gap-8 sm:gap-12 lg:gap-16">
           {/* Left: Stats & Languages */}
           <AnimatedSection delay={0.2}>
             <div className="space-y-8 sm:space-y-10">

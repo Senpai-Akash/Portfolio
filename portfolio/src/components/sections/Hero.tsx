@@ -35,25 +35,29 @@ export function Hero() {
       };
 
   return (
-    <section className="relative min-h-screen min-h-[100dvh] flex items-center justify-center pt-24 pb-16 sm:pt-28 sm:pb-20 lg:py-0 overflow-hidden">
+    <section className="relative min-h-screen min-h-[100dvh] flex items-start lg:items-center justify-center pt-20 pb-14 sm:pt-24 sm:pb-16 lg:py-0 overflow-hidden">
       {/* Background ambient glow */}
       <div className="absolute top-1/2 left-1/4 -translate-x-1/2 -translate-y-1/2 w-[350px] sm:w-[500px] lg:w-[600px] h-[350px] sm:h-[500px] lg:h-[600px] rounded-full bg-accent/5 blur-[100px] sm:blur-[140px] pointer-events-none" />
 
       <div className="section-container relative z-10 w-full">
-        <div className="relative grid lg:grid-cols-12 gap-10 lg:gap-0 items-center min-h-[calc(100vh-6rem)] lg:min-h-screen">
-          {/* Left Column: Headline, Bio & Action Buttons (Layered on top of overlapping ASCII portrait) */}
+        <div className="relative flex flex-col items-center justify-start lg:grid lg:grid-cols-12 lg:gap-0 lg:items-center lg:min-h-screen">
+          {/* Left Column: Headline, Bio & Action Buttons */}
           <motion.div
             variants={containerVariants}
             initial="hidden"
             animate={isLoading ? "hidden" : "visible"}
-            className="relative z-20 lg:col-span-6 xl:col-span-5 max-w-xl mx-auto lg:mx-0 w-full flex flex-col justify-center text-center lg:text-left items-center lg:items-start pointer-events-none select-none py-10 lg:py-0"
+            className={`relative z-20 w-full max-w-xl md:max-w-2xl mx-auto flex flex-col items-center justify-start text-center pt-[165px] min-[375px]:pt-[190px] min-[430px]:pt-[210px] sm:pt-[235px] md:pt-[265px] pb-4 px-2 sm:px-4 lg:col-span-6 xl:col-span-5 lg:max-w-xl lg:mx-0 lg:justify-center lg:text-left lg:items-start lg:py-0 lg:px-0 pointer-events-none select-none ${
+              isLight
+                ? "bg-gradient-to-t from-bg/90 via-bg/55 to-transparent lg:bg-none"
+                : "bg-gradient-to-t from-bg/75 via-bg/40 to-transparent lg:bg-none"
+            }`}
           >
             <motion.h1
               variants={itemVariants}
               className={`name-display text-highlight mb-4 sm:mb-6 tracking-tight break-words pointer-events-none select-none ${
                 isLight
-                  ? "text-[clamp(2.9rem,7.2vw,8.25rem)] leading-[0.96] drop-shadow-[0_2px_12px_rgba(244,245,239,0.92)]"
-                  : "text-[clamp(2.75rem,8vw,9.5rem)] drop-shadow-[0_4px_16px_rgba(27,38,44,0.95)]"
+                  ? "text-[clamp(2.4rem,9.5vw,4.25rem)] md:text-[clamp(3.5rem,7vw,5rem)] lg:text-[clamp(2.35rem,7.2vw,8.25rem)] leading-[0.96] drop-shadow-[0_2px_14px_rgba(244,245,239,0.96)]"
+                  : "text-[clamp(2.35rem,9.5vw,4.25rem)] md:text-[clamp(3.5rem,7vw,5rem)] lg:text-[clamp(2.35rem,8vw,9.5rem)] drop-shadow-[0_4px_16px_rgba(27,38,44,0.95)]"
               }`}
             >
               Akash Anderson
@@ -105,16 +109,14 @@ export function Hero() {
             initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, y: 35, scale: 0.98 }}
             animate={isLoading ? { opacity: 0 } : { opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.9, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className={`${
-              isLight
-                ? "relative lg:col-span-6 xl:col-span-7 flex items-end justify-center lg:justify-end w-full z-10 pointer-events-none"
-                : "absolute inset-0 lg:relative lg:inset-auto lg:col-span-6 xl:col-span-7 flex items-center justify-center lg:justify-end w-full z-0 lg:z-10 pointer-events-auto overflow-hidden lg:overflow-visible"
+            className={`absolute inset-x-0 top-0 lg:inset-auto lg:relative lg:col-span-6 xl:col-span-7 flex items-start lg:items-center justify-center lg:justify-end w-full z-0 lg:z-10 overflow-hidden lg:overflow-visible ${
+              isLight ? "pointer-events-none" : "pointer-events-auto"
             }`}
           >
             {/* Bright Mode Halftone Portrait (kept mounted so switching is instant with 0ms redraw) */}
             <div
               aria-hidden={!isLight}
-              className={`-mt-3 sm:-mt-4 lg:mt-0 lg:absolute lg:right-[-23%] xl:right-[-19%] 2xl:right-[-13%] lg:top-[calc(50%-48px)] lg:-translate-y-1/2 w-full max-w-[380px] sm:max-w-[460px] md:max-w-[520px] lg:max-w-none lg:w-[660px] xl:w-[760px] 2xl:w-[820px] h-[380px] sm:h-[460px] md:h-[520px] lg:h-[760px] xl:h-[840px] 2xl:h-[900px] flex-col items-center lg:items-end pointer-events-none ${
+              className={`lg:absolute lg:right-[-23%] xl:right-[-19%] 2xl:right-[-13%] lg:top-[calc(50%-48px)] lg:-translate-y-1/2 w-[300px] min-[375px]:w-[350px] min-[430px]:w-[390px] sm:w-[440px] md:w-[500px] lg:w-[660px] xl:w-[760px] 2xl:w-[820px] h-[320px] min-[375px]:h-[370px] min-[430px]:h-[410px] sm:h-[460px] md:h-[520px] lg:h-[760px] xl:h-[840px] 2xl:h-[900px] flex-col items-center lg:items-end opacity-90 lg:opacity-100 pointer-events-none ${
                 isLight ? "flex visible" : "hidden lg:flex lg:invisible"
               }`}
             >
@@ -127,7 +129,7 @@ export function Hero() {
             {/* Dark Mode Interactive ASCII Portrait (kept mounted; pauses RAF loop when hidden) */}
             <div
               aria-hidden={isLight}
-              className={`lg:absolute lg:right-[-14%] xl:right-[-10%] 2xl:right-[-6%] lg:top-1/2 lg:-translate-y-1/2 w-full max-w-[420px] sm:max-w-[500px] md:max-w-[580px] lg:max-w-none lg:w-[680px] xl:w-[780px] 2xl:w-[840px] h-[520px] sm:h-[620px] md:h-[700px] lg:h-[780px] xl:h-[860px] 2xl:h-[920px] flex-col items-center lg:items-end opacity-70 sm:opacity-80 lg:opacity-100 ${
+              className={`lg:absolute lg:right-[-14%] xl:right-[-10%] 2xl:right-[-6%] lg:top-1/2 lg:-translate-y-1/2 w-[300px] min-[375px]:w-[350px] min-[430px]:w-[390px] sm:w-[440px] md:w-[500px] lg:w-[680px] xl:w-[780px] 2xl:w-[840px] h-[320px] min-[375px]:h-[370px] min-[430px]:h-[410px] sm:h-[460px] md:h-[520px] lg:h-[780px] xl:h-[860px] 2xl:h-[920px] flex-col items-center lg:items-end opacity-85 lg:opacity-100 ${
                 !isLight ? "flex visible pointer-events-auto" : "hidden lg:flex lg:invisible lg:pointer-events-none"
               }`}
             >

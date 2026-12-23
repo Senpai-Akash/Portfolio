@@ -73,7 +73,7 @@ export function ContributionGraphClient({
       if (container) {
         setHoveredDay({
           day,
-          x: rect.left - container.left + rect.width / 2,
+          x: Math.max(96, Math.min(container.width - 96, rect.left - container.left + rect.width / 2)),
           y: rect.top - container.top,
         });
       }
@@ -212,7 +212,7 @@ export function ContributionGraphClient({
                     if (container) {
                       setHoveredDay({
                         day,
-                        x: rect.left - container.left + rect.width / 2,
+                        x: Math.max(96, Math.min(container.width - 96, rect.left - container.left + rect.width / 2)),
                         y: rect.top - container.top,
                       });
                     }

@@ -198,10 +198,10 @@ const TimelineEntryRow = forwardRef<HTMLDivElement, TimelineEntryRowProps>(
             delay: prefersReducedMotion ? 0 : index * 0.08,
             ease: [0.16, 1, 0.3, 1],
           }}
-          className={`w-full pl-12 sm:pl-16 md:pl-0 ${
+          className={`w-full min-w-0 pl-12 sm:pl-16 md:pl-0 ${
             isLeft
-              ? "md:w-[calc(50%-2.5rem)] lg:w-[calc(50%-3.5rem)] md:mr-auto md:pr-8 lg:pr-12 md:text-right"
-              : "md:w-[calc(50%-2.5rem)] lg:w-[calc(50%-3.5rem)] md:ml-auto md:pl-8 lg:pl-12 md:text-left"
+              ? "md:w-[calc(50%-2rem)] lg:w-[calc(50%-3.5rem)] md:mr-auto md:pr-6 lg:pr-12 md:text-right"
+              : "md:w-[calc(50%-2rem)] lg:w-[calc(50%-3.5rem)] md:ml-auto md:pl-6 lg:pl-12 md:text-left"
           }`}
         >
           {/* Metadata Row: Period & Category Badge */}

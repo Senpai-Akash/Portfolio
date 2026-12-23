@@ -12,7 +12,7 @@ export function About() {
           <SectionHeader title="ABOUT" />
         </AnimatedSection>
 
-        <div className="grid lg:grid-cols-[1.1fr,1.1fr] gap-8 sm:gap-12 lg:gap-16 items-start">
+        <div className="grid md:grid-cols-2 lg:grid-cols-[1.1fr,1.1fr] gap-8 sm:gap-12 lg:gap-16 items-start">
           {/* Left column — introduction */}
           <AnimatedSection delay={0.1}>
             <h2 className="heading-2 text-highlight mb-4 sm:mb-6">
