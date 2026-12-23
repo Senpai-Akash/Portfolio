@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef, useCallback } from "react";
+import { useState, useRef, useCallback, useEffect } from "react";
 import { useTheme } from "@/components/ThemeProvider";
 import type { ContributionCalendar, ContributionDay } from "@/lib/types";
 
@@ -60,6 +60,50 @@ export function ContributionGraphClient({
   const { theme } = useTheme();
   const levelColors = theme === "light" ? LIGHT_LEVEL_COLORS : DARK_LEVEL_COLORS;
   const containerRef = useRef<HTMLDivElement>(null);
+  const userInteractedRef = useRef(false);
+  const isProgrammaticScrollRef = useRef(false);
+
+  // On mobile & tablet (< 1024px), start at the far-right so most recent activity is visible immediately
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el || typeof window === "undefined") return;
+
+    const scrollToLatest = () => {
+      if (window.innerWidth >= 1024 || userInteractedRef.current) return;
+      const maxScroll = el.scrollWidth - el.clientWidth;
+      if (maxScroll > 0) {
+        isProgrammaticScrollRef.current = true;
+        el.scrollLeft = maxScroll;
+        requestAnimationFrame(() => {
+          isProgrammaticScrollRef.current = false;
+        });
+      }
+    };
+
+    scrollToLatest();
+
+    const markUserInteracted = () => {
+      if (!isProgrammaticScrollRef.current) {
+        userInteractedRef.current = true;
+      }
+    };
+
+    const resizeObserver = new ResizeObserver(() => {
+      scrollToLatest();
+    });
+    resizeObserver.observe(el);
+
+    el.addEventListener("touchstart", markUserInteracted, { passive: true });
+    el.addEventListener("pointerdown", markUserInteracted, { passive: true });
+    el.addEventListener("wheel", markUserInteracted, { passive: true });
+
+    return () => {
+      resizeObserver.disconnect();
+      el.removeEventListener("touchstart", markUserInteracted);
+      el.removeEventListener("pointerdown", markUserInteracted);
+      el.removeEventListener("wheel", markUserInteracted);
+    };
+  }, [calendar.weeks]);
   const [hoveredDay, setHoveredDay] = useState<{
     day: ContributionDay;
     x: number;
