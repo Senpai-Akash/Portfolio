@@ -450,9 +450,19 @@ export function AsciiPortrait({
     };
   }, []);
 
-  // Global cursor tracking so interaction works seamlessly across overlaying text and boundaries
+  // Global cursor tracking (mouse only — prevents synthetic mobile tap mousemove from sticking)
   useEffect(() => {
-    const handleGlobalMouseMove = (e: MouseEvent) => {
+    const resetHover = () => {
+      mouseRef.current.isHovered = false;
+      mouseRef.current.x = -9999;
+      mouseRef.current.y = -9999;
+      mouseRef.current.prevX = -9999;
+      mouseRef.current.prevY = -9999;
+      mouseRef.current.speed = 0;
+    };
+
+    const handleGlobalPointerMove = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
       const canvas = canvasRef.current;
       if (!canvas) return;
       const rect = canvas.getBoundingClientRect();
@@ -478,32 +488,18 @@ export function AsciiPortrait({
         mouseRef.current.y = curY;
         mouseRef.current.isHovered = true;
       } else if (mouseRef.current.isHovered) {
-        mouseRef.current.isHovered = false;
-        mouseRef.current.x = -9999;
-        mouseRef.current.y = -9999;
-        mouseRef.current.prevX = -9999;
-        mouseRef.current.prevY = -9999;
-        mouseRef.current.speed = 0;
+        resetHover();
       }
     };
 
-    const handleWindowBlur = () => {
-      mouseRef.current.isHovered = false;
-      mouseRef.current.x = -9999;
-      mouseRef.current.y = -9999;
-      mouseRef.current.prevX = -9999;
-      mouseRef.current.prevY = -9999;
-      mouseRef.current.speed = 0;
-    };
-
-    window.addEventListener("mousemove", handleGlobalMouseMove, { passive: true });
-    window.addEventListener("blur", handleWindowBlur);
-    document.addEventListener("mouseleave", handleWindowBlur);
+    window.addEventListener("pointermove", handleGlobalPointerMove, { passive: true });
+    window.addEventListener("blur", resetHover);
+    document.addEventListener("mouseleave", resetHover);
 
     return () => {
-      window.removeEventListener("mousemove", handleGlobalMouseMove);
-      window.removeEventListener("blur", handleWindowBlur);
-      document.removeEventListener("mouseleave", handleWindowBlur);
+      window.removeEventListener("pointermove", handleGlobalPointerMove);
+      window.removeEventListener("blur", resetHover);
+      document.removeEventListener("mouseleave", resetHover);
     };
   }, []);
 
@@ -538,6 +534,7 @@ export function AsciiPortrait({
       onTouchMove={handleTouchMove}
       onTouchStart={handleTouchMove}
       onTouchEnd={handleTouchEnd}
+      onTouchCancel={handleTouchEnd}
       className={`relative w-full h-full flex items-center justify-center cursor-default select-none ${className}`}
       style={{ touchAction: "pan-y" }}
     >

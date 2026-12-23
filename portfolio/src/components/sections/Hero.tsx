@@ -35,7 +35,7 @@ export function Hero() {
       };
 
   return (
-    <section className="relative min-h-screen min-h-[100dvh] flex items-start lg:items-center justify-center pt-20 pb-14 sm:pt-24 sm:pb-16 lg:py-0 overflow-hidden">
+    <section className="relative lg:min-h-screen lg:min-h-[100dvh] flex items-start lg:items-center justify-center pt-20 pb-8 sm:pt-24 sm:pb-10 md:pb-12 lg:py-0 overflow-hidden">
       {/* Background ambient glow */}
       <div className="absolute top-1/2 left-1/4 -translate-x-1/2 -translate-y-1/2 w-[350px] sm:w-[500px] lg:w-[600px] h-[350px] sm:h-[500px] lg:h-[600px] rounded-full bg-accent/5 blur-[100px] sm:blur-[140px] pointer-events-none" />
 
