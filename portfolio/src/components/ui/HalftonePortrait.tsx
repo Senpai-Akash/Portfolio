@@ -202,10 +202,23 @@ export function HalftonePortrait({
       resizeTimer = setTimeout(renderHalftone, 120);
     };
 
+    const container = containerRef.current;
+    const resizeObserver = container
+      ? new ResizeObserver(() => {
+          if (container.clientWidth > 0 && container.clientHeight > 0) {
+            renderHalftone();
+          }
+        })
+      : null;
+    if (container && resizeObserver) {
+      resizeObserver.observe(container);
+    }
+
     window.addEventListener("resize", handleResize);
     return () => {
       cancelled = true;
       window.removeEventListener("resize", handleResize);
+      resizeObserver?.disconnect();
       if (resizeTimer) clearTimeout(resizeTimer);
     };
   }, [imageSrc, renderHalftone]);
@@ -283,7 +296,7 @@ export function HalftonePortrait({
         ref={canvasRef}
         aria-label="Halftone photographic portrait of Akash Anderson"
         role="img"
-        className="block w-full h-full transition-opacity duration-500 [mask-image:linear-gradient(to_bottom,black_88%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_88%,transparent_100%)]"
+        className="block w-full h-full [mask-image:linear-gradient(to_bottom,black_88%,transparent_100%)] [-webkit-mask-image:linear-gradient(to_bottom,black_88%,transparent_100%)]"
         style={{
           opacity: isReady ? 1 : 0,
         }}

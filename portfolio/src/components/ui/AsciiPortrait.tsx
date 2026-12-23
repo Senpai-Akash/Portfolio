@@ -33,16 +33,19 @@ interface AsciiParticle {
 interface AsciiPortraitProps {
   imageSrc?: string;
   className?: string;
+  active?: boolean;
 }
 
 export function AsciiPortrait({
   imageSrc = "/images/akash-portrait.png",
   className = "",
+  active = true,
 }: AsciiPortraitProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [isReady, setIsReady] = useState(false);
   const isVisibleRef = useRef(true);
+  const isActiveRef = useRef(active);
 
   // Mouse interaction state in ref to avoid re-renders during 60FPS loop
   const mouseRef = useRef({
@@ -145,9 +148,7 @@ export function AsciiPortrait({
     offCtx.drawImage(img, srcX, srcY, srcW, srcH, 0, 0, cols, rows);
     const pixelData = offCtx.getImageData(0, 0, cols, rows).data;
 
-    const isLight =
-      typeof document !== "undefined" &&
-      document.documentElement.getAttribute("data-theme") === "light";
+    const isLight = false; // AsciiPortrait is dedicated to Dark Mode; Bright Mode uses HalftonePortrait
 
     const newParticles: AsciiParticle[] = [];
 
@@ -236,6 +237,19 @@ export function AsciiPortrait({
 
     particlesRef.current = newParticles;
     mouseRef.current.radius = width < 500 ? 95 : 135;
+
+    // Paint initial static frame synchronously so the canvas is never blank when revealed
+    ctx.clearRect(0, 0, width, height);
+    const initFontSize = Math.max(3.8, Math.min(8.5, cellWidth * 1.55));
+    ctx.font = `600 ${initFontSize}px "JetBrains Mono", ui-monospace, monospace`;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    for (let i = 0; i < newParticles.length; i++) {
+      const p = newParticles[i];
+      ctx.fillStyle = p.baseColor;
+      ctx.fillText(p.char, p.x, p.y);
+    }
+
     setIsReady(true);
   }, [mapTones]);
 
@@ -257,20 +271,16 @@ export function AsciiPortrait({
       buildGrid();
     };
 
-    const themeObserver = new MutationObserver(() => {
-      buildGrid();
-    });
-    themeObserver.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ["data-theme"],
-    });
-
     window.addEventListener("resize", handleResize);
     return () => {
       window.removeEventListener("resize", handleResize);
-      themeObserver.disconnect();
     };
   }, [imageSrc, buildGrid]);
+
+  // Keep active ref synchronized and draw immediately when becoming active
+  useEffect(() => {
+    isActiveRef.current = active;
+  }, [active]);
 
   // Pause animation when component scrolls out of view
   useEffect(() => {
@@ -299,8 +309,8 @@ export function AsciiPortrait({
     const startTime = performance.now();
 
     const render = (time: number) => {
-      // Skip rendering when scrolled out of view — saves CPU/battery on mobile
-      if (!isVisibleRef.current) {
+      // Skip rendering when inactive or scrolled out of view — saves CPU/battery
+      if (!isActiveRef.current || !isVisibleRef.current) {
         animFrameIdRef.current = requestAnimationFrame(render);
         return;
       }
@@ -524,7 +534,7 @@ export function AsciiPortrait({
     >
       <canvas
         ref={canvasRef}
-        className="block w-full h-full transition-opacity duration-700 pointer-events-auto [mask-image:linear-gradient(to_bottom,black_75%,transparent_98%)] [-webkit-mask-image:linear-gradient(to_bottom,black_75%,transparent_98%)]"
+        className="block w-full h-full pointer-events-auto [mask-image:linear-gradient(to_bottom,black_75%,transparent_98%)] [-webkit-mask-image:linear-gradient(to_bottom,black_75%,transparent_98%)]"
         style={{
           opacity: isReady ? 1 : 0,
         }}
