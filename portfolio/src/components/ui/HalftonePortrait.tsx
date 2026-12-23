@@ -188,13 +188,18 @@ export function HalftonePortrait({
   useEffect(() => {
     let cancelled = false;
     const img = new Image();
-    img.src = imageSrc;
     img.crossOrigin = "anonymous";
     img.onload = () => {
       if (cancelled) return;
       imgRef.current = img;
       renderHalftone();
     };
+    img.src = imageSrc;
+
+    if (img.complete && img.naturalWidth > 0) {
+      imgRef.current = img;
+      renderHalftone();
+    }
 
     let resizeTimer: ReturnType<typeof setTimeout> | null = null;
     const handleResize = () => {

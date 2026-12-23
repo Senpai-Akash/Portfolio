@@ -17,7 +17,7 @@ export function AnimatedSection({
 }: AnimatedSectionProps) {
   const ref = useRef(null);
   // -30px margin ensures mobile viewports trigger smoothly without excessive scroll
-  const isInView = useInView(ref, { once: true, margin: "-30px" });
+  const isInView = useInView(ref, { once: false, margin: "-20px" });
   const prefersReducedMotion = useReducedMotion();
 
   if (prefersReducedMotion) {
@@ -64,7 +64,7 @@ export function AnimatedText({
   as: Component = "div",
 }: AnimatedTextProps) {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-30px" });
+  const isInView = useInView(ref, { once: false, margin: "-20px" });
   const prefersReducedMotion = useReducedMotion();
 
   if (prefersReducedMotion) {

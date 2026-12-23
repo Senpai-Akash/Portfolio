@@ -192,7 +192,7 @@ const TimelineEntryRow = forwardRef<HTMLDivElement, TimelineEntryRowProps>(
         <motion.div
           initial={prefersReducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-10% 0px -10% 0px" }}
+          viewport={{ once: false, margin: "-8% 0px -8% 0px" }}
           transition={{
             duration: 0.5,
             delay: prefersReducedMotion ? 0 : index * 0.08,

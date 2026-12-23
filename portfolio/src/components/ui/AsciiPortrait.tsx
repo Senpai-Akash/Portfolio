@@ -86,6 +86,7 @@ export function AsciiPortrait({
 
     const width = container.clientWidth;
     const height = container.clientHeight || Math.round(width * 1.25);
+    if (width === 0 || height === 0) return;
 
     const dpr = Math.min(typeof window !== "undefined" ? window.devicePixelRatio || 1 : 1, 2);
     canvas.width = Math.round(width * dpr);
@@ -253,27 +254,55 @@ export function AsciiPortrait({
     setIsReady(true);
   }, [mapTones]);
 
-  // Preload and sample image with font readiness check
+  // Preload and sample image with font readiness check + ResizeObserver for hidden/initial mount
   useEffect(() => {
-    const img = new Image();
-    img.src = imageSrc;
-    img.crossOrigin = "anonymous";
-    img.onload = () => {
-      imgDataRef.current = img;
+    let cancelled = false;
+    const triggerBuild = () => {
+      if (cancelled) return;
       if (document.fonts?.ready) {
-        document.fonts.ready.then(() => buildGrid());
+        document.fonts.ready.then(() => {
+          if (!cancelled) buildGrid();
+        });
       } else {
         buildGrid();
       }
     };
 
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onload = () => {
+      if (cancelled) return;
+      imgDataRef.current = img;
+      triggerBuild();
+    };
+    img.src = imageSrc;
+
+    if (img.complete && img.naturalWidth > 0) {
+      imgDataRef.current = img;
+      triggerBuild();
+    }
+
     const handleResize = () => {
       buildGrid();
     };
 
+    const container = containerRef.current;
+    const resizeObserver = container
+      ? new ResizeObserver(() => {
+          if (container.clientWidth > 0 && container.clientHeight > 0 && imgDataRef.current) {
+            buildGrid();
+          }
+        })
+      : null;
+    if (container && resizeObserver) {
+      resizeObserver.observe(container);
+    }
+
     window.addEventListener("resize", handleResize);
     return () => {
+      cancelled = true;
       window.removeEventListener("resize", handleResize);
+      resizeObserver?.disconnect();
     };
   }, [imageSrc, buildGrid]);
 

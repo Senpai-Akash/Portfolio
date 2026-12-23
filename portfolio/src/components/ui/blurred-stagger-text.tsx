@@ -60,8 +60,8 @@ export const BlurredStagger = ({
       initial="hidden"
       whileInView="show"
       viewport={{
-        once: true,
-        amount: 0.2,
+        once: false,
+        amount: 0.15,
       }}
       className={className}
       aria-label={text}
